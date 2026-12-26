@@ -28,7 +28,7 @@ establish a runtime or peak memory need for the full current corpus. See `raw/me
 
 ## EditLens
 
-EditLens is the second detector, used in the appendix. In the CUDA environment, install the `detect` extra and
+EditLens appears in the dataset, not the paper. In the CUDA environment, install the `detect` extra and
 get access to the gated `pangram/editlens_Llama-3.2-3B` repository. Run:
 
 ```bash
@@ -42,7 +42,8 @@ windows. The recorded run took 9 h 45 min on an RTX 3090. See `raw/editlens_scor
 
 ## GPTTrace and GigaCheck
 
-These detectors appear in the dataset, not the paper. Run GPTTrace in the CUDA environment:
+GigaCheck is the paper's second detector. GPTTrace appears in the dataset, not the paper. Run GPTTrace in the CUDA
+environment:
 
 ```bash
 OMP_NUM_THREADS=2 nice -n 19 uv run --no-sync python src/gpttrace.py scores
