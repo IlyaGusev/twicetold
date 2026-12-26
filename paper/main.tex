@@ -1,6 +1,10 @@
 \pdfoutput=1
 \documentclass[11pt]{article}
+\ifdefined\arr
+\usepackage[review]{acl}
+\else
 \usepackage[preprint]{acl}
+\fi
 \usepackage{times}
 \usepackage{latexsym}
 \usepackage[T1]{fontenc}
@@ -18,6 +22,9 @@
 \usepackage{listings}
 \usepackage{needspace}
 \lstset{basicstyle=\ttfamily\scriptsize\linespread{0.96}\selectfont, breaklines=true, breakatwhitespace=true, columns=fullflexible, keepspaces=true, breakindent=0pt, aboveskip=2pt, belowskip=6pt}
+\ifdefined\arr
+\lstset{basicstyle=\ttfamily\footnotesize}
+\fi
 \raggedbottom
 \input{tables/numbers}
 
@@ -171,7 +178,7 @@ From the 2019--2023 mean to 2026, journal overlap rose most at F1000 ($+\FResear
 \section{Conclusion}
 Our results suggest that the reviews of one paper have lost part of their independence, in content and not only in wording. Reviews that the detector flags are one part of this change and do not explain all of it, because overlap also rose between reviews that the detector does not flag. Two questions stay open: how much of that rise comes from LLM use that leaves no trace in the text, and whether the 2027 level holds after the discussion phase.
 
-\clearpage
+\ifdefined\arr\else\clearpage\fi
 \section*{Limitations}
 \textbf{LLM measurement.} An LLM extracts and groups claims. The council reference uses LLMs, not humans, and does not rule out shared model errors. The human check covers pass 1 only. Extraction and grouping errors can affect measured levels and changes over time. The overlap level depends on the grouper: council members give \RefPipeLevelMemberMin{} to \RefPipeLevelMemberMax\% against Luna's \RefPipeLuna\%. Luna misses more links in papers with no flagged review. LLM groupers agree that this error changes comparisons between papers but not within-paper gaps.
 
@@ -182,12 +189,21 @@ Our results suggest that the reviews of one paper have lost part of their indepe
 \textbf{Selection and scope.} NeurIPS and most journals publish accepted-paper reviews only, and our ICML sample has accepted papers only. The journal gap rests on \JournalGapVarying{} papers with three or more reviews and mixed flags, and its regression assumes that each pair type shifts overlap by the same amount in every paper. All texts are in English, and most come from ML.
 
 \needspace{7\baselineskip}
+\ifdefined\arr
+\section*{Acknowledgements}
+\else
 \section*{Use of LLM Assistants}
+\fi
 The authors created the idea and the outlines of the experiments, and acted as supervisors and editors. Claude Fable 5.2 inside Claude Code and GPT-6 Astra inside Pi wrote all code and all text of this paper. The authors take full responsibility for the content.
 
 \bibliography{refs}
 \appendix
+\ifdefined\arr
+\renewenvironment{table}[1][]{\begin{table*}[!htp]}{\end{table*}}
+\renewenvironment{figure}[1][]{\begin{figure*}[!htp]}{\end{figure*}}
+\else
 \onecolumn
+\fi
 \renewcommand{\dbltopfraction}{0.95}
 \renewcommand{\dblfloatpagefraction}{0.7}
 \renewcommand{\topfraction}{0.95}
@@ -231,7 +247,11 @@ Two tests measure the effect of this field. First, we delete the clarity field f
 
 
 \paragraph{Models and release.}
-Both passes use GPT-6 Luna through OpenRouter with strict JSON-schema output and high reasoning effort. Journal prompts use the generic rather than the ML paper type. Each call gets four attempts, and a schema violation counts as a failure. No review failed all four attempts. Saved requests record API model names and settings. We release the code,\footnote{\url{https://github.com/IlyaGusev/twicetold}} all collected reviews,\footnote{\url{https://huggingface.co/datasets/IlyaGusev/twicetold}} paper metadata, extracted claims, problem groups and per-review MELD scores. Journal reviews retain their CC~BY or CC0 terms. All texts were public before collection.
+Both passes use GPT-6 Luna through OpenRouter with strict JSON-schema output and high reasoning effort. Journal prompts use the generic rather than the ML paper type. Each call gets four attempts, and a schema violation counts as a failure. No review failed all four attempts. Saved requests record API model names and settings. \ifdefined\arr
+The supplementary material holds the code, the result files and the data of the validation panels. With the paper, we release the code, all collected reviews, paper metadata, extracted claims, problem groups and per-review MELD scores; we leave out the links to keep the submission anonymous.
+\else
+We release the code,\footnote{\url{https://github.com/IlyaGusev/twicetold}} all collected reviews,\footnote{\url{https://huggingface.co/datasets/IlyaGusev/twicetold}} paper metadata, extracted claims, problem groups and per-review MELD scores.
+\fi Journal reviews retain their CC~BY or CC0 terms. All texts were public before collection.
 
 
 \section{Extraction and Grouping Checks}
