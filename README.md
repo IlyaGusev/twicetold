@@ -202,6 +202,9 @@ Install LaTeX and `latexmk`, then run:
 uv run python scripts/check_layout.py
 ```
 
+`scripts/arr.sh` builds the anonymous ARR submission in `data/work/arr/`: `paper.pdf` from `paper/arr.tex`, `code.zip`
+and `data.zip` with `data/gold/`. The script stops when it finds the author's name, employer or arXiv number.
+
 The layout check fails if the introduction ends after page 1. Writing and figure guides live in
 [`CLAUDE.md`](CLAUDE.md).
 
