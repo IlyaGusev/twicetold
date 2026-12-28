@@ -188,6 +188,13 @@ Our results suggest that the reviews of one paper have lost part of their indepe
 
 \textbf{Selection and scope.} NeurIPS and most journals publish accepted-paper reviews only, and our ICML sample has accepted papers only. The journal gap rests on \JournalGapVarying{} papers with three or more reviews and mixed flags, and its regression assumes that each pair type shifts overlap by the same amount in every paper. All texts are in English, and most come from ML.
 
+\section*{Ethical Considerations}
+\textbf{Sources and licenses.} All reviews were public before collection. OpenReview's terms of use release reviews under CC~BY~4.0,\footnote{\url{https://openreview.net/legal/terms}} and the journal reviews carry CC~BY or CC0 terms.
+
+\textbf{Personal data.} We report results for groups of papers, not for single reviewers. In our release, the reviewer field holds only labels such as ``Reviewer 2'', even where a journal publishes the name. The review texts are unchanged, so a small share contains a signature or an email address. The raw OpenReview files list the authors of accepted ICML papers.
+
+\textbf{Content and use.} We did not screen the texts for offensive content. The release includes a detector score for each review. These scores must not support action against a reviewer, for the reasons in Limitations.
+
 \needspace{7\baselineskip}
 \ifdefined\arr
 \section*{Acknowledgements}
