@@ -11,7 +11,7 @@ Code and paper for measuring whether reviewers repeat the same critiques in the 
 Rebuild the analysis from saved model outputs with Python 3.14 and [uv](https://docs.astral.sh/uv/):
 
 ```bash
-uv sync --locked --all-extras
+uv sync --all-extras
 OMP_NUM_THREADS=2 nice -n 19 scripts/post.sh gpt-6-luna-high
 ```
 
@@ -202,8 +202,12 @@ Install LaTeX and `latexmk`, then run:
 uv run python scripts/check_layout.py
 ```
 
-`scripts/arr.sh` builds the anonymous ARR submission in `data/work/arr/`: `paper.pdf` from `paper/arr.tex`, `code.zip`
-and `data.zip` with `data/gold/`. The script stops when it finds the author's name, employer or arXiv number.
+`scripts/arr.sh` builds the ARR submission in `data/work/arr/`: `paper.pdf` from `paper/arr.tex`, `code.zip`, `data.zip`
+with `data/gold/`, and `source.zip` with the LaTeX source. The script stops when it finds the author's name, employer or
+arXiv number in the first three. `source.zip` names the author, and only the program chairs can open it.
+
+The script needs `data/work/arr/links.txt`: one line with the anonymous dataset name, its revision and the anonymous code
+link, separated by spaces. The file stays local, because these links must not appear in this repository.
 
 The layout check fails if the introduction ends after page 1. Writing and figure guides live in
 [`CLAUDE.md`](CLAUDE.md).
