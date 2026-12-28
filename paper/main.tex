@@ -23,7 +23,11 @@
 \usepackage{needspace}
 \lstset{basicstyle=\ttfamily\scriptsize\linespread{0.96}\selectfont, breaklines=true, breakatwhitespace=true, columns=fullflexible, keepspaces=true, breakindent=0pt, aboveskip=2pt, belowskip=6pt}
 \ifdefined\arr
+\input{links}
+\newcommand{\LinkNote}{\footnote{\urlstyle{same}Anonymous code: \CodeLink. Data: \DataLink.}}
 \lstset{basicstyle=\ttfamily\footnotesize}
+\else
+\newcommand{\LinkNote}{}
 \fi
 \raggedbottom
 \input{tables/numbers}
@@ -53,14 +57,14 @@ Peer review relies on several readers finding different problems. We measure cri
 
 Peer review needs readers who find different problems. In one study, two reviewers usually shared no critical point \citep{fiske1990reviewers}. In another study about Nature-family reviews, 25.8\% of one reviewer's criticisms match another's \citep{kim2026limits}. Our central question is: with widespread LLM-generated text in ML reviews \citep{liang2024monitoring,russo2025lottery,emi2025pangram}, do reviewers still provide distinct critiques?
 
-We measure shared problems by extracting and matching critiques across reviews of one paper. Whole-review similarity mixes wording and content \citep{liang2024monitoring,baumann2026stop} and cannot establish that two reviews raise the same problem. Prior studies find that synthetic LLM-generated reviews are more similar to each other than human reviews \citep{hou2026converge} and share more criticisms \citep{kim2026limits}, a gap used for detection \citep{duarte2026semdetect}. We apply critique extraction \citep{liang2024feedback,kim2026limits} to reviews that venues received, comparing problems within papers and over time.
+We measure shared problems by extracting and matching critiques across reviews of one paper. Whole-review similarity mixes wording and content \citep{liang2024monitoring,baumann2026stop} and cannot establish that two reviews raise the same problem. Prior studies find that synthetic LLM-generated reviews are more similar to each other than human reviews \citep{hou2026converge} and share more criticisms \citep{kim2026limits}, a gap used for detection \citep{duarte2026semdetect}. We apply critique extraction \citep{liang2024feedback,kim2026limits} to reviews that venues received, comparing problems within papers and over time.\LinkNote
 
 Our findings are:
 
 \begin{itemize}[nosep]
 \item Critique overlap rose at ICLR from \IclrSnapBase\% in 2026 to \IclrSnapLast\% in 2027, at ICML in 2026 and at NeurIPS in 2025 (Section~\ref{sec:trends}, Figure~\ref{fig:overlap}).
 \item Within a paper, two LLM-flagged reviews overlap more than two unflagged reviews at ICLR, by \FlagGapEarly{} points in 2024--2025 and \FlagGapLate{} points in 2026--2027 (Section~\ref{sec:ai}, Figure~\ref{fig:ai}).
-\item Pooled over five journal sources, the same within-paper gap is \JournalGap{} points (Section~\ref{sec:journals}, Figure~\ref{fig:fields}).\label{end:intro}
+\item Pooled over five journal sources, this gap is \JournalGap{} points (Section~\ref{sec:journals}, Figure~\ref{fig:fields}).\label{end:intro}
 \end{itemize}
 
 \section{Related Work}
@@ -93,7 +97,7 @@ We check pass 1 against human labels and against other LLMs. For the human check
 \label{sec:grouping}
 In \textbf{pass 2}, a separate Luna call groups the claims of one panel into problems. The call sees the claim lists, not the review texts. Two claims join one group only when they state the same problem in the same paper element.
 
-To check pass 2, each council member groups Luna's claim lists with the same prompt. Against the majority vote of the three members on each claim pair, Luna's grouping has \RefPairPrecision\% precision and \RefPairRecall\% recall across \RefPairPanels{} panels. With a council member or the majority as grouper, the within-paper flagged-pair gap of RQ2 is \RefSwapFlagMin{} to \RefSwapFlagMax{} points, against \RefSwapFlagLuna{} with Luna (Table~\ref{tab:swap}). Each council member also runs both passes on its own claims, and all four pipelines give every contrast the same sign (Table~\ref{tab:pipelines}).
+To check pass 2, each council member groups Luna's claim lists with the same prompt. Against the majority vote of the three members on each claim pair, Luna's grouping has \RefPairPrecision\% precision and \RefPairRecall\% recall across \RefPairPanels{} panels. With a council member or the majority as grouper, the flagged-pair gap of RQ2 is \RefSwapFlagMin{} to \RefSwapFlagMax{} points, against \RefSwapFlagLuna{} with Luna (Table~\ref{tab:swap}). Each council member also runs both passes on its own claims, and all four pipelines give every contrast the same sign (Table~\ref{tab:pipelines}).
 
 \begin{table}[t]
 \centering\footnotesize
@@ -121,7 +125,7 @@ and $o(A,B)=0$ for an empty set. Full overlap means containment of the smaller s
 
 \subsection{Detector of LLM-generated texts}
 \label{sec:detector}
-MELD \citep{li2026meld} scores reviews for LLM-generated or edited text. \textbf{LLM-flagged} means above one common threshold: the 99.9th percentile of \MeldCalibrationReviews{} pre-2023 scores. MELD flags at most \MeldPreSourceMax\% of each source's pre-2023 reviews and \MeldIntelAiRecall\% of \MeldIntelAiReviews{} generated ICLR reviews \citep{yu2026reviewed}. MELD flags \PolishFlagged\% of Luna-polished human reviews.
+MELD \citep{li2026meld} scores reviews for LLM-generated or edited text. \textbf{LLM-flagged} means above one common threshold: the 99.9th percentile of \MeldCalibrationReviews{} pre-2023 scores. MELD flags at most \MeldPreSourceMax\% of each source's pre-2023 reviews, \MeldIntelAiRecall\% of \MeldIntelAiReviews{} generated ICLR reviews \citep{yu2026reviewed} and \PolishFlagged\% of Luna-polished human reviews.
 
 \begin{figure}[t]
 \centering
@@ -137,7 +141,7 @@ MELD \citep{li2026meld} scores reviews for LLM-generated or edited text. \textbf
 \label{sec:trends}
 ICLR overlap rose from \IclrSnapBase\% in 2026 to \IclrSnapLast\% in 2027, by $+\IclrSnapChange$ points. These two years are directly comparable: both hold reviews during the discussion phase. NeurIPS and ICML also rose in their latest cycles (Figure~\ref{fig:overlap}).
 
-Table~\ref{tab:coverage} counts claims in all three-review subsets of each ICLR paper. From 2026 to 2027, claims per review rose from \CovPerReviewLast{} to \CovPerReviewSnap, but distinct claims per three-review panel fell from \CovProblemsLast{} to \CovProblemsSnap, and the new claims that a third review added fell from \CovNewLast{} to \CovNewSnap.
+Table~\ref{tab:coverage} counts claims in all three-review subsets of each ICLR paper. From 2026 to 2027, claims per review rose from \CovPerReviewLast{} to \CovPerReviewSnap, but distinct claims per subset fell from \CovProblemsLast{} to \CovProblemsSnap, and the new claims that a third review added fell from \CovNewLast{} to \CovNewSnap.
 
 \begin{table}[t]
 \centering\footnotesize
@@ -255,7 +259,7 @@ Two tests measure the effect of this field. First, we delete the clarity field f
 
 \paragraph{Models and release.}
 Both passes use GPT-6 Luna through OpenRouter with strict JSON-schema output and high reasoning effort. Journal prompts use the generic rather than the ML paper type. Each call gets four attempts, and a schema violation counts as a failure. No review failed all four attempts. Saved requests record API model names and settings. \ifdefined\arr
-The supplementary material holds the code, the result files and the data of the validation panels. With the paper, we release the code, all collected reviews, paper metadata, extracted claims, problem groups and per-review MELD scores; we leave out the links to keep the submission anonymous.
+The links in the introduction lead to anonymous copies of the code, all collected reviews, paper metadata, extracted claims, problem groups and per-review MELD scores. The supplementary material holds the same code and the data of the validation panels.
 \else
 We release the code,\footnote{\url{https://github.com/IlyaGusev/twicetold}} all collected reviews,\footnote{\url{https://huggingface.co/datasets/IlyaGusev/twicetold}} paper metadata, extracted claims, problem groups and per-review MELD scores.
 \fi Journal reviews retain their CC~BY or CC0 terms. All texts were public before collection.
